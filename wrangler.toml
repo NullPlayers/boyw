@@ -1,0 +1,30 @@
+name = "boyw-api"
+main = "worker/index.js"
+compatibility_date = "2026-12-01"
+
+# Bikin dulu: npx wrangler kv namespace create BOYW  -> copy id-nya ke sini
+[[kv_namespaces]]
+binding = "BOYW"
+id = "PASTE_KV_NAMESPACE_ID_DI_SINI"
+
+[vars]
+GITHUB_OWNER = "USERNAME_GITHUB_LU"   # ganti
+GITHUB_REPO = "boyw"                  # nama repo lu
+TEMPLATE_BRANCH = "template"
+PAGES_DOMAIN = "boyw.pages.dev"
+ALLOWED_ORIGIN = "https://boyw.pages.dev"   # boleh banyak, pisah koma (misal tambah http://localhost:8788)
+ADMIN_USERS = ""                      # username admin, pisah koma. contoh: "lana"
+REGISTRATION = "open"                 # "closed" = tutup pendaftaran
+MAX_DEPLOYS = "10"                    # kuota deploy per user
+MAX_TOKENS = "10"                     # kuota API token per user
+MAX_CODE_BYTES = "102400"             # ukuran maks 1 script (100 KB)
+SESSION_DAYS = "7"
+# PBKDF2_ITER = "100000"              # turunin kalau kena error CPU time di plan gratis
+
+# Opsional: status build asli + hapus deployment tuntas lewat Cloudflare API
+# CF_ACCOUNT_ID = "isi_account_id"
+# CF_PROJECT = "boyw"
+
+# Secret (JANGAN ditulis di sini, set lewat terminal):
+#   npx wrangler secret put GITHUB_TOKEN
+#   npx wrangler secret put CF_API_TOKEN     (opsional, izin: Cloudflare Pages Edit)
